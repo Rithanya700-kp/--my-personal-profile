@@ -42,7 +42,7 @@ Interested in software development and learning new technologies.
 ## 📬 Contact
 
 - Email: rithanyakp88@gmail.com
-- LinkedIn: [My LinkedIn Profile](https://www.linkedin.com/in/rithanya-k-p-a33871385/)
+- LinkedIn: https://www.linkedin.com/in/rithanya-k-p-a33871385/
 
 ---
 
