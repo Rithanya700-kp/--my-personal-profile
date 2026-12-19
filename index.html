@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rithanya K P | Profile</title>
+  <meta name="description" content="Profile card of Rithanya K P, Computer Science Engineering Student." />
+
+  <!--
+    This small script runs BEFORE the page is drawn.
+    It picks the saved theme (or your computer's theme) so the page
+    does not flash the wrong colours when it first loads.
+  -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) { /* storage blocked: ignore */ }
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (systemDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================
+       1. COLOUR THEMES
+       Each theme is a set of named colours (variables).
+       Change a colour here and the whole page updates.
+       ========================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-glow-1: rgba(79, 70, 229, 0.18);
+      --bg-glow-2: rgba(6, 182, 212, 0.16);
+      --card: #ffffff;
+      --text: #1a1f36;
+      --muted: #5b6480;
+      --accent: #4f46e5;
+      --accent-2: #06b6d4;
+      --border: #e3e7f0;
+      --chip-bg: #eef2ff;
+      --chip-text: #4338ca;
+      --shadow: rgba(30, 41, 80, 0.18);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1020;
+      --bg-glow-1: rgba(129, 140, 248, 0.22);
+      --bg-glow-2: rgba(34, 211, 238, 0.14);
+      --card: #151b2e;
+      --text: #e8ecf8;
+      --muted: #9aa4c0;
+      --accent: #818cf8;
+      --accent-2: #22d3ee;
+      --border: #26304a;
+      --chip-bg: #1f2842;
+      --chip-text: #c7d2fe;
+      --shadow: rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==========================================================
+       2. BASIC PAGE STYLE
+       ========================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      /* Smooth scrolling and a stable width when the scrollbar appears */
+      scroll-behavior: smooth;
+    }
+
+    body {
+      /* System fonts only: no external font files are needed */
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5.5rem 1rem 3rem;
+      line-height: 1.6;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Soft coloured glows in the background that slowly drift */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 40vmax;
+      height: 40vmax;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: -1;
+      pointer-events: none;
+      transition: background 0.4s ease;
+    }
+
+    body::before {
+      background: radial-gradient(circle, var(--bg-glow-1), transparent 70%);
+      top: -12vmax;
+      left: -10vmax;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      background: radial-gradient(circle, var(--bg-glow-2), transparent 70%);
+      bottom: -12vmax;
+      right: -10vmax;
+      animation: drift 22s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(6vmax, 4vmax) scale(1.1); }
+    }
+
+    /* ==========================================================
+       3. THEME TOGGLE BUTTON (top-right corner)
+       ========================================================== */
+    .theme-toggle {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -6px var(--shadow);
+      transition: transform 0.25s ease, background-color 0.3s ease, color 0.3s ease;
+      z-index: 10;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(20deg) scale(1.06);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    /* Show the moon in light mode and the sun in dark mode */
+    .theme-toggle svg {
+      width: 22px;
+      height: 22px;
+      grid-area: 1 / 1;
+      transition: opacity 0.3s ease, transform 0.4s ease;
+    }
+
+    .icon-sun {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.6);
+    }
+
+    .icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    [data-theme="dark"] .icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    [data-theme="dark"] .icon-moon {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.6);
+    }
+
+    /* ==========================================================
+       4. PROFILE CARD
+       ========================================================== */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem 2rem 2.25rem;
+      text-align: center;
+      box-shadow: 0 25px 50px -20px var(--shadow);
+      animation: fade-up 0.8s ease both;
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Avatar with initials and a gentle floating motion */
+    .avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 12px 28px -10px var(--accent);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    .name {
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .role {
+      margin-top: 0.4rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .bio {
+      margin: 1rem auto 0;
+      max-width: 34ch;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Section titles inside the card */
+    .section-title {
+      margin-top: 1.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Skill chips */
+    .skill-list {
+      list-style: none;
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .skill-list li {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skill-list li:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px -8px var(--accent);
+    }
+
+    /* Email display */
+    .email {
+      margin-top: 0.9rem;
+      font-size: 0.95rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* ==========================================================
+       5. BUTTONS
+       ========================================================== */
+    .actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-width: 160px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease,
+                  background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 22px -10px var(--accent);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 26px -10px var(--accent);
+    }
+
+    /* Green colour shown for a moment after copying */
+    .btn-primary.copied {
+      background: #16a34a;
+      box-shadow: 0 10px 22px -10px #16a34a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* ==========================================================
+       6. TOAST MESSAGE (small pop-up at the bottom)
+       ========================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translate(-50%, 120%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 12px 30px -10px var(--shadow);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      max-width: calc(100% - 2rem);
+      text-align: center;
+      z-index: 20;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* ==========================================================
+       7. RESPONSIVE LAYOUT
+       Tablet and desktop get a bigger card; phones get full-width buttons.
+       ========================================================== */
+    @media (min-width: 768px) {
+      .card {
+        max-width: 520px;
+        padding: 3rem 2.75rem 2.75rem;
+      }
+
+      .avatar {
+        width: 128px;
+        height: 128px;
+        font-size: 2.7rem;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .card {
+        max-width: 560px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding-top: 5rem;
+      }
+
+      .card {
+        padding: 2rem 1.25rem 1.75rem;
+        border-radius: 20px;
+      }
+
+      .actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    /* ==========================================================
+       8. ACCESSIBILITY: respect users who turn off animations
+       ========================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Theme toggle button -->
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+    <!-- Moon icon (shown in light mode) -->
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <!-- Sun icon (shown in dark mode) -->
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </button>
+
+  <!-- The profile card -->
+  <main>
+    <article class="card">
+      <div class="avatar" aria-hidden="true">RK</div>
+
+      <h1 class="name">Rithanya K P</h1>
+      <p class="role">Computer Science Engineering Student</p>
+
+      <p class="bio">
+        Passionate about writing clean, useful code and learning new technologies.
+      </p>
+
+      <h2 class="section-title">Skills</h2>
+      <ul class="skill-list">
+        <li>Python</li>
+        <li>C</li>
+        <li>HTML &amp; CSS</li>
+      </ul>
+
+      <h2 class="section-title">Contact</h2>
+      <p class="email" id="emailText">rithanyakp88@ggmail.com</p>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="copyEmailBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span class="btn-label">Copy Email</span>
+        </button>
+
+        <a class="btn btn-outline" id="linkedinLink" href="#" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span>LinkedIn Profile</span>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Small message that pops up at the bottom of the screen -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================
+       SETTINGS: change these two values to your own details.
+       ========================================================== */
+    const CONFIG = {
+      email: "rithanyakp88@ggmail.com",                      // <-- your email address
+      linkedin: "https://www.linkedin.com/in/rithanya-k-p-a33871385"  // <-- your LinkedIn URL
+    };
+
+    /* Wait until the page is ready, then set everything up */
+    document.addEventListener("DOMContentLoaded", function () {
+
+      // Find the elements we need
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const copyLabel = copyBtn.querySelector(".btn-label");
+      const emailText = document.getElementById("emailText");
+      const linkedinLink = document.getElementById("linkedinLink");
+      const toast = document.getElementById("toast");
+
+      // Put the settings into the page
+      emailText.textContent = CONFIG.email;
+      linkedinLink.href = CONFIG.linkedin;
+
+      /* ---------- 1. LIGHT / DARK MODE ---------- */
+
+      // Update the button label and the page colours
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+        themeToggle.setAttribute("aria-label", label);
+        themeToggle.setAttribute("title", label);
+      }
+
+      function currentTheme() {
+        return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+
+      themeToggle.addEventListener("click", function () {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem("theme", next); // remember the choice
+        } catch (e) {
+          // Storage may be blocked; the theme still changes for this visit
+        }
+      });
+
+      applyTheme(currentTheme());
+
+      /* ---------- 2. TOAST MESSAGE ---------- */
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2500);
+      }
+
+      /* ---------- 3. COPY EMAIL ---------- */
+
+      // Older-browser fallback: copy using a hidden text box
+      function fallbackCopy(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.setAttribute("readonly", "");
+        textArea.style.position = "fixed";
+        textArea.style.top = "-9999px";
+        document.body.appendChild(textArea);
+        textArea.select();
+
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (e) {
+          copied = false;
+        }
+
+        document.body.removeChild(textArea);
+        return copied;
+      }
+
+      // Show that the copy worked
+      function copySucceeded() {
+        showToast("Email copied to clipboard!");
+        copyBtn.classList.add("copied");
+        copyLabel.textContent = "Copied!";
+
+        setTimeout(function () {
+          copyBtn.classList.remove("copied");
+          copyLabel.textContent = "Copy Email";
+        }, 2000);
+      }
+
+      copyBtn.addEventListener("click", async function () {
+        // Modern method (needs a secure page: https or localhost)
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(CONFIG.email);
+            copySucceeded();
+            return;
+          } catch (e) {
+            // Permission refused or failed: try the fallback below
+          }
+        }
+
+        // Fallback method
+        if (fallbackCopy(CONFIG.email)) {
+          copySucceeded();
+        } else {
+          showToast("Could not copy. Please copy the email manually.");
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>
