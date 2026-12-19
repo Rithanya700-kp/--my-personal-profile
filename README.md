@@ -47,4 +47,10 @@ Interested in software development and learning new technologies.
 ---
 
 ⭐ If you like this project, feel free to star the repository!
+## Screenshots
 
+### Light Mode
+!(screenshots/light-mode.png)
+
+### Dark Mode
+!(screenshots/dark-mode.png)
