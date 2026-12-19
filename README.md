@@ -50,7 +50,7 @@ Interested in software development and learning new technologies.
 ## Screenshots
 
 ### Light Mode
-!(screenshots/light-mode.png)
+![Light Mode](screenshots/light-mode.png)
 
 ### Dark Mode
-!(screenshots/dark-mode.png)
+![Dark Mode](screenshots/dark-mode.png)
